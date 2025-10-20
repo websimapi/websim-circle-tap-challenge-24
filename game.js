@@ -1,4 +1,5 @@
 import { hsl } from 'd3-color';
+import { interpolateHsl } from 'd3-interpolate';
 import { getHslStringForLevel, isAngleInArc, getComputedColors } from './utils.js';
 import { initAudio, playSuccess, playFail, playStart, getAudioData } from './audio.js';
 
@@ -191,7 +192,8 @@ export class Game {
         );
     
         // The center of the gradient will be the brightest part of the pulse
-        const centerColor = baseColor.interpolate(pulseColor, pulseAmount * 2);
+        const interpolationFactor = Math.min(pulseAmount * 2, 1);
+        const centerColor = interpolateHsl(baseColor, pulseColor)(interpolationFactor);
         
         // The edge will be closer to the base background color, but still pulse slightly
         const edgeColor = baseColor.copy();
